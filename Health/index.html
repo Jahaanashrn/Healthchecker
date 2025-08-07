@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Assistant - AI-Powered Health Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Health Assistant</h1>
+            </div>
+            <p class="subtitle">Ask about symptoms, diseases, and checkups</p>
+            <!-- Dark Mode Toggle -->
+            <div class="theme-toggle">
+                <button id="darkModeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-link active">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="bmi.html" class="nav-link">
+                <i class="fas fa-calculator"></i>
+                <span>BMI Checker</span>
+            </a>
+            <a href="symptoms.html" class="nav-link">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptoms</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2><i class="fas fa-robot"></i> Health Assistant</h2>
+                <p>Ask me about symptoms, diseases, checkups, or calculate your BMI!</p>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be added here -->
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Type your health question here..." maxlength="500">
+                    <button id="sendButton" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>AI is typing...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="suggestions-container">
+            <h3>Quick Questions</h3>
+            <div class="suggestions-grid">
+                <button class="suggestion-btn" data-question="What are the common symptoms of diabetes?">
+                    <i class="fas fa-thermometer-half"></i>
+                    Diabetes symptoms
+                </button>
+                <button class="suggestion-btn" data-question="How often should I get a physical checkup?">
+                    <i class="fas fa-calendar-check"></i>
+                    Checkup frequency
+                </button>
+                <button class="suggestion-btn" data-question="What are the warning signs of heart disease?">
+                    <i class="fas fa-heart"></i>
+                    Heart disease signs
+                </button>
+                <button class="suggestion-btn" data-question="What should I do for a headache?">
+                    <i class="fas fa-head-side-cough"></i>
+                    Headache relief
+                </button>
+                <button class="suggestion-btn" data-question="I have chest pain and shortness of breath">
+                    <i class="fas fa-lungs"></i>
+                    Respiratory issues
+                </button>
+                <button class="suggestion-btn" data-question="I have stomach pain and nausea">
+                    <i class="fas fa-stomach"></i>
+                    Stomach problems
+                </button>
+                <button class="suggestion-btn" data-question="I have high blood pressure symptoms">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Blood pressure
+                </button>
+                <button class="suggestion-btn" data-question="Calculate my BMI: height 170cm, weight 65kg">
+                    <i class="fas fa-calculator"></i>
+                    BMI Calculator
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html> 

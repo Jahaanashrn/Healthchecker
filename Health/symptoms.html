@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - Health Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Health Assistant</h1>
+            </div>
+            <p class="subtitle">Interactive Symptom Assessment</p>
+            <!-- Dark Mode Toggle -->
+            <div class="theme-toggle">
+                <button id="darkModeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="bmi.html" class="nav-link">
+                <i class="fas fa-calculator"></i>
+                <span>BMI Checker</span>
+            </a>
+            <a href="symptoms.html" class="nav-link active">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptoms</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="symptoms-container">
+            <!-- Interactive Body Map -->
+            <div class="body-map-section">
+                <h2><i class="fas fa-user-md"></i> Interactive Body Map</h2>
+                <p class="section-description">Click on body parts to explore common symptoms and conditions</p>
+                
+                <div class="body-map">
+                    <div class="body-part" data-part="head">
+                        <i class="fas fa-head-side-cough"></i>
+                        <span>Head</span>
+                    </div>
+                    <div class="body-part" data-part="eyes">
+                        <i class="fas fa-eye"></i>
+                        <span>Eyes</span>
+                    </div>
+                    <div class="body-part" data-part="ears">
+                        <i class="fas fa-ear"></i>
+                        <span>Ears</span>
+                    </div>
+                    <div class="body-part" data-part="nose">
+                        <i class="fas fa-wind"></i>
+                        <span>Nose</span>
+                    </div>
+                    <div class="body-part" data-part="mouth">
+                        <i class="fas fa-tooth"></i>
+                        <span>Mouth</span>
+                    </div>
+                    <div class="body-part" data-part="neck">
+                        <i class="fas fa-user"></i>
+                        <span>Neck</span>
+                    </div>
+                    <div class="body-part" data-part="chest">
+                        <i class="fas fa-heart"></i>
+                        <span>Chest</span>
+                    </div>
+                    <div class="body-part" data-part="stomach">
+                        <i class="fas fa-stomach"></i>
+                        <span>Stomach</span>
+                    </div>
+                    <div class="body-part" data-part="back">
+                        <i class="fas fa-user"></i>
+                        <span>Back</span>
+                    </div>
+                    <div class="body-part" data-part="arms">
+                        <i class="fas fa-hand-paper"></i>
+                        <span>Arms</span>
+                    </div>
+                    <div class="body-part" data-part="legs">
+                        <i class="fas fa-walking"></i>
+                        <span>Legs</span>
+                    </div>
+                    <div class="body-part" data-part="feet">
+                        <i class="fas fa-shoe-prints"></i>
+                        <span>Feet</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Symptom Analysis -->
+            <div class="symptom-analysis-section" id="symptomAnalysis" style="display: none;">
+                <h3><i class="fas fa-stethoscope"></i> Symptom Analysis</h3>
+                <div class="analysis-content" id="analysisContent">
+                    <!-- Analysis content will be populated here -->
+                </div>
+            </div>
+
+            <!-- Quick Symptom Checker -->
+            <div class="quick-checker-section">
+                <h3><i class="fas fa-search"></i> Quick Symptom Checker</h3>
+                <div class="symptom-search">
+                    <input type="text" id="symptomSearch" placeholder="Type a symptom (e.g., headache, fever, cough)">
+                    <button id="searchSymptom" class="search-btn">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <!-- Search results will be populated here -->
+                </div>
+            </div>
+
+            <!-- Common Symptoms -->
+            <div class="common-symptoms-section">
+                <h3><i class="fas fa-list"></i> Common Symptoms</h3>
+                <div class="symptoms-grid">
+                    <div class="symptom-category">
+                        <h4><i class="fas fa-thermometer-half"></i> Fever & Infections</h4>
+                        <div class="symptom-list">
+                            <span class="symptom-tag" data-symptom="fever">Fever</span>
+                            <span class="symptom-tag" data-symptom="cough">Cough</span>
+                            <span class="symptom-tag" data-symptom="sore throat">Sore Throat</span>
+                            <span class="symptom-tag" data-symptom="runny nose">Runny Nose</span>
+                        </div>
+                    </div>
+                    
+                    <div class="symptom-category">
+                        <h4><i class="fas fa-head-side-cough"></i> Head & Neck</h4>
+                        <div class="symptom-list">
+                            <span class="symptom-tag" data-symptom="headache">Headache</span>
+                            <span class="symptom-tag" data-symptom="dizziness">Dizziness</span>
+                            <span class="symptom-tag" data-symptom="neck pain">Neck Pain</span>
+                            <span class="symptom-tag" data-symptom="vision problems">Vision Problems</span>
+                        </div>
+                    </div>
+                    
+                    <div class="symptom-category">
+                        <h4><i class="fas fa-heart"></i> Cardiovascular</h4>
+                        <div class="symptom-list">
+                            <span class="symptom-tag" data-symptom="chest pain">Chest Pain</span>
+                            <span class="symptom-tag" data-symptom="shortness of breath">Shortness of Breath</span>
+                            <span class="symptom-tag" data-symptom="palpitations">Palpitations</span>
+                            <span class="symptom-tag" data-symptom="high blood pressure">High Blood Pressure</span>
+                        </div>
+                    </div>
+                    
+                    <div class="symptom-category">
+                        <h4><i class="fas fa-stomach"></i> Digestive</h4>
+                        <div class="symptom-list">
+                            <span class="symptom-tag" data-symptom="stomach pain">Stomach Pain</span>
+                            <span class="symptom-tag" data-symptom="nausea">Nausea</span>
+                            <span class="symptom-tag" data-symptom="diarrhea">Diarrhea</span>
+                            <span class="symptom-tag" data-symptom="constipation">Constipation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Symptom Checker page specific functionality
+        class SymptomCheckerPage {
+            constructor() {
+                this.bodyParts = document.querySelectorAll('.body-part');
+                this.symptomAnalysis = document.getElementById('symptomAnalysis');
+                this.analysisContent = document.getElementById('analysisContent');
+                this.symptomSearch = document.getElementById('symptomSearch');
+                this.searchSymptomBtn = document.getElementById('searchSymptom');
+                this.searchResults = document.getElementById('searchResults');
+                this.symptomTags = document.querySelectorAll('.symptom-tag');
+                
+                this.symptomResponses = {
+                    head: {
+                        title: 'Head Symptoms',
+                        symptoms: ['Headache', 'Migraine', 'Dizziness', 'Confusion'],
+                        conditions: ['Tension headache', 'Migraine', 'Concussion', 'Sinusitis'],
+                        recommendations: [
+                            'Rest in a quiet, dark room',
+                            'Stay hydrated',
+                            'Avoid bright lights and loud noises',
+                            'Consider over-the-counter pain relievers',
+                            'Seek medical attention for severe or persistent headaches'
+                        ]
+                    },
+                    eyes: {
+                        title: 'Eye Symptoms',
+                        symptoms: ['Blurred vision', 'Eye pain', 'Redness', 'Dry eyes'],
+                        conditions: ['Conjunctivitis', 'Glaucoma', 'Cataracts', 'Eye strain'],
+                        recommendations: [
+                            'Rest your eyes regularly',
+                            'Use proper lighting',
+                            'Avoid screen time before bed',
+                            'Consider eye drops for dryness',
+                            'See an eye doctor for vision changes'
+                        ]
+                    },
+                    ears: {
+                        title: 'Ear Symptoms',
+                        symptoms: ['Ear pain', 'Hearing loss', 'Ringing', 'Dizziness'],
+                        conditions: ['Ear infection', 'Tinnitus', 'Meniere\'s disease', 'Earwax buildup'],
+                        recommendations: [
+                            'Keep ears dry',
+                            'Avoid inserting objects in ears',
+                            'Use ear protection in loud environments',
+                            'See a doctor for persistent ear pain'
+                        ]
+                    },
+                    nose: {
+                        title: 'Nose Symptoms',
+                        symptoms: ['Runny nose', 'Congestion', 'Sneezing', 'Nosebleeds'],
+                        conditions: ['Allergic rhinitis', 'Sinusitis', 'Common cold', 'Nasal polyps'],
+                        recommendations: [
+                            'Use saline nasal sprays',
+                            'Stay hydrated',
+                            'Avoid allergens',
+                            'Use humidifier in dry environments'
+                        ]
+                    },
+                    mouth: {
+                        title: 'Mouth Symptoms',
+                        symptoms: ['Toothache', 'Sore throat', 'Mouth ulcers', 'Bad breath'],
+                        conditions: ['Dental caries', 'Gingivitis', 'Tonsillitis', 'Oral thrush'],
+                        recommendations: [
+                            'Maintain good oral hygiene',
+                            'Brush teeth twice daily',
+                            'Floss regularly',
+                            'See a dentist for dental issues'
+                        ]
+                    },
+                    neck: {
+                        title: 'Neck Symptoms',
+                        symptoms: ['Neck pain', 'Stiffness', 'Swelling', 'Difficulty swallowing'],
+                        conditions: ['Cervical spondylosis', 'Thyroid problems', 'Lymph node enlargement'],
+                        recommendations: [
+                            'Practice good posture',
+                            'Do neck stretches',
+                            'Use ergonomic pillows',
+                            'Avoid prolonged phone use'
+                        ]
+                    },
+                    chest: {
+                        title: 'Chest Symptoms',
+                        symptoms: ['Chest pain', 'Shortness of breath', 'Cough', 'Palpitations'],
+                        conditions: ['Angina', 'Pneumonia', 'Asthma', 'Anxiety'],
+                        recommendations: [
+                            'Seek immediate medical attention for chest pain',
+                            'Practice deep breathing exercises',
+                            'Avoid smoking',
+                            'Maintain healthy weight'
+                        ]
+                    },
+                    stomach: {
+                        title: 'Stomach Symptoms',
+                        symptoms: ['Stomach pain', 'Nausea', 'Vomiting', 'Bloating'],
+                        conditions: ['Gastritis', 'Ulcers', 'Food poisoning', 'IBS'],
+                        recommendations: [
+                            'Eat smaller, frequent meals',
+                            'Avoid spicy and fatty foods',
+                            'Stay hydrated',
+                            'Consider probiotics'
+                        ]
+                    },
+                    back: {
+                        title: 'Back Symptoms',
+                        symptoms: ['Back pain', 'Stiffness', 'Numbness', 'Weakness'],
+                        conditions: ['Muscle strain', 'Herniated disc', 'Sciatica', 'Arthritis'],
+                        recommendations: [
+                            'Practice good posture',
+                            'Exercise regularly',
+                            'Use proper lifting techniques',
+                            'Consider physical therapy'
+                        ]
+                    },
+                    arms: {
+                        title: 'Arm Symptoms',
+                        symptoms: ['Arm pain', 'Numbness', 'Weakness', 'Swelling'],
+                        conditions: ['Carpal tunnel', 'Tennis elbow', 'Fracture', 'Arthritis'],
+                        recommendations: [
+                            'Take breaks during repetitive tasks',
+                            'Use ergonomic equipment',
+                            'Exercise arm muscles',
+                            'Apply ice for acute injuries'
+                        ]
+                    },
+                    legs: {
+                        title: 'Leg Symptoms',
+                        symptoms: ['Leg pain', 'Swelling', 'Numbness', 'Cramps'],
+                        conditions: ['Varicose veins', 'Deep vein thrombosis', 'Sciatica', 'Arthritis'],
+                        recommendations: [
+                            'Exercise regularly',
+                            'Elevate legs when possible',
+                            'Wear compression stockings if needed',
+                            'Stay active and mobile'
+                        ]
+                    },
+                    feet: {
+                        title: 'Foot Symptoms',
+                        symptoms: ['Foot pain', 'Swelling', 'Numbness', 'Corns/calluses'],
+                        conditions: ['Plantar fasciitis', 'Bunions', 'Diabetes complications'],
+                        recommendations: [
+                            'Wear comfortable, supportive shoes',
+                            'Maintain good foot hygiene',
+                            'Stretch feet regularly',
+                            'See a podiatrist for persistent issues'
+                        ]
+                    }
+                };
+                
+                this.initializeEventListeners();
+            }
+            
+            initializeEventListeners() {
+                // Body part clicks
+                this.bodyParts.forEach(part => {
+                    part.addEventListener('click', () => this.handleBodyPartClick(part.dataset.part));
+                });
+                
+                // Symptom search
+                this.searchSymptomBtn.addEventListener('click', () => this.searchSymptom());
+                this.symptomSearch.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.searchSymptom();
+                    }
+                });
+                
+                // Symptom tag clicks
+                this.symptomTags.forEach(tag => {
+                    tag.addEventListener('click', () => this.handleSymptomTagClick(tag.dataset.symptom));
+                });
+                
+                // Dark mode toggle
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                if (darkModeToggle) {
+                    darkModeToggle.addEventListener('click', () => this.toggleDarkMode());
+                }
+            }
+            
+            toggleDarkMode() {
+                const body = document.body;
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                const toggleBtn = document.getElementById('darkModeToggle');
+                const icon = toggleBtn.querySelector('i');
+                const span = toggleBtn.querySelector('span');
+                
+                if (newTheme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                    span.textContent = 'Light Mode';
+                } else {
+                    icon.className = 'fas fa-moon';
+                    span.textContent = 'Dark Mode';
+                }
+            }
+            
+            handleBodyPartClick(bodyPart) {
+                const response = this.symptomResponses[bodyPart];
+                if (!response) return;
+                
+                this.displaySymptomAnalysis(response);
+                
+                // Highlight selected body part
+                this.bodyParts.forEach(part => part.classList.remove('active'));
+                event.currentTarget.classList.add('active');
+            }
+            
+            handleSymptomTagClick(symptom) {
+                this.symptomSearch.value = symptom;
+                this.searchSymptom();
+            }
+            
+            searchSymptom() {
+                const query = this.symptomSearch.value.toLowerCase().trim();
+                if (!query) return;
+                
+                const results = [];
+                
+                // Search through all body parts
+                Object.entries(this.symptomResponses).forEach(([bodyPart, data]) => {
+                    const matchingSymptoms = data.symptoms.filter(symptom => 
+                        symptom.toLowerCase().includes(query)
+                    );
+                    
+                    if (matchingSymptoms.length > 0) {
+                        results.push({
+                            bodyPart: bodyPart,
+                            data: data,
+                            matchingSymptoms: matchingSymptoms
+                        });
+                    }
+                });
+                
+                this.displaySearchResults(results, query);
+            }
+            
+            displaySymptomAnalysis(response) {
+                this.analysisContent.innerHTML = `
+                    <div class="analysis-header">
+                        <h4>${response.title}</h4>
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <h5><i class="fas fa-exclamation-triangle"></i> Common Symptoms</h5>
+                        <div class="symptom-list">
+                            ${response.symptoms.map(symptom => `<span class="symptom-item">${symptom}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <h5><i class="fas fa-stethoscope"></i> Possible Conditions</h5>
+                        <div class="condition-list">
+                            ${response.conditions.map(condition => `<span class="condition-item">${condition}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <h5><i class="fas fa-lightbulb"></i> Recommendations</h5>
+                        <div class="recommendation-list">
+                            ${response.recommendations.map(rec => `
+                                <div class="recommendation-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>${rec}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-note">
+                        <i class="fas fa-info-circle"></i>
+                        <span>This information is for educational purposes only. Always consult a healthcare professional for proper diagnosis and treatment.</span>
+                    </div>
+                `;
+                
+                this.symptomAnalysis.style.display = 'block';
+                this.symptomAnalysis.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            displaySearchResults(results, query) {
+                if (results.length === 0) {
+                    this.searchResults.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-search"></i>
+                            <p>No symptoms found matching "${query}"</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                this.searchResults.innerHTML = `
+                    <div class="search-header">
+                        <h4>Search Results for "${query}"</h4>
+                    </div>
+                    ${results.map(result => `
+                        <div class="search-result">
+                            <h5>${result.data.title}</h5>
+                            <div class="matching-symptoms">
+                                <strong>Matching symptoms:</strong>
+                                ${result.matchingSymptoms.map(symptom => `<span class="symptom-tag">${symptom}</span>`).join('')}
+                            </div>
+                            <button class="view-details-btn" onclick="symptomChecker.displaySymptomAnalysis(${JSON.stringify(result.data).replace(/"/g, '&quot;')})">
+                                View Details
+                            </button>
+                        </div>
+                    `).join('')}
+                `;
+            }
+        }
+        
+        // Initialize symptom checker page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.symptomChecker = new SymptomCheckerPage();
+        });
+    </script>
+</body>
+</html> 

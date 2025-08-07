@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Checker - Health Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Health Assistant</h1>
+            </div>
+            <p class="subtitle">BMI Calculator & Health Assessment</p>
+            <!-- Dark Mode Toggle -->
+            <div class="theme-toggle">
+                <button id="darkModeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="bmi.html" class="nav-link active">
+                <i class="fas fa-calculator"></i>
+                <span>BMI Checker</span>
+            </a>
+            <a href="symptoms.html" class="nav-link">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptoms</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="bmi-container">
+            <!-- BMI Calculator Section -->
+            <div class="bmi-calculator-section">
+                <h2><i class="fas fa-calculator"></i> BMI Calculator</h2>
+                <p class="section-description">Calculate your Body Mass Index and get personalized health recommendations</p>
+                
+                <div class="bmi-form">
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="heightInput">Height (cm):</label>
+                            <input type="number" id="heightInput" placeholder="170" min="100" max="250">
+                        </div>
+                        <div class="form-group">
+                            <label for="weightInput">Weight (kg):</label>
+                            <input type="number" id="weightInput" placeholder="65" min="20" max="300">
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="ageInput">Age:</label>
+                            <input type="number" id="ageInput" placeholder="25" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="genderInput">Gender:</label>
+                            <select id="genderInput">
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="calculateBMI" class="calculate-btn">
+                        <i class="fas fa-calculator"></i>
+                        Calculate BMI
+                    </button>
+                </div>
+            </div>
+
+            <!-- BMI Result Section -->
+            <div class="bmi-result-section" id="bmiResult" style="display: none;">
+                <h3><i class="fas fa-chart-pie"></i> Your BMI Results</h3>
+                
+                <div class="result-grid">
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-label">Your BMI</span>
+                            <span class="result-value" id="bmiValue">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-label">Category</span>
+                            <span class="result-value" id="bmiCategory">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-label">Health Risk</span>
+                            <span class="result-value" id="healthRisk">--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bmi-scale">
+                    <h4>BMI Scale</h4>
+                    <div class="scale-container">
+                        <div class="scale-item underweight">
+                            <span class="scale-range">Under 18.5</span>
+                            <span class="scale-label">Underweight</span>
+                        </div>
+                        <div class="scale-item normal">
+                            <span class="scale-range">18.5 - 24.9</span>
+                            <span class="scale-label">Normal</span>
+                        </div>
+                        <div class="scale-item overweight">
+                            <span class="scale-range">25.0 - 29.9</span>
+                            <span class="scale-label">Overweight</span>
+                        </div>
+                        <div class="scale-item obese">
+                            <span class="scale-range">30.0+</span>
+                            <span class="scale-label">Obese</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Section -->
+            <div class="recommendations-section" id="recommendations" style="display: none;">
+                <h3><i class="fas fa-lightbulb"></i> Personalized Recommendations</h3>
+                <div class="recommendations-content" id="recommendationsContent">
+                    <!-- Recommendations will be populated here -->
+                </div>
+            </div>
+
+            <!-- BMI History Section -->
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> Recent BMI Checks</h3>
+                <div class="history-list" id="bmiHistoryList">
+                    <!-- BMI history will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // BMI Checker page specific functionality
+        class BMICheckerPage {
+            constructor() {
+                this.heightInput = document.getElementById('heightInput');
+                this.weightInput = document.getElementById('weightInput');
+                this.ageInput = document.getElementById('ageInput');
+                this.genderInput = document.getElementById('genderInput');
+                this.calculateBMIBtn = document.getElementById('calculateBMI');
+                
+                // Result elements
+                this.bmiResult = document.getElementById('bmiResult');
+                this.bmiValue = document.getElementById('bmiValue');
+                this.bmiCategory = document.getElementById('bmiCategory');
+                this.healthRisk = document.getElementById('healthRisk');
+                this.recommendations = document.getElementById('recommendations');
+                this.recommendationsContent = document.getElementById('recommendationsContent');
+                this.bmiHistoryList = document.getElementById('bmiHistoryList');
+                
+                this.bmiHistory = [];
+                this.userProfile = {};
+                
+                this.loadUserData();
+                this.initializeEventListeners();
+                this.updateBMIHistory();
+            }
+            
+            initializeEventListeners() {
+                this.calculateBMIBtn.addEventListener('click', () => this.calculateBMI());
+                
+                // Allow Enter key to calculate
+                [this.heightInput, this.weightInput, this.ageInput, this.genderInput].forEach(input => {
+                    input.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.calculateBMI();
+                        }
+                    });
+                });
+                
+                // Dark mode toggle
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                if (darkModeToggle) {
+                    darkModeToggle.addEventListener('click', () => this.toggleDarkMode());
+                }
+            }
+            
+            toggleDarkMode() {
+                const body = document.body;
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                const toggleBtn = document.getElementById('darkModeToggle');
+                const icon = toggleBtn.querySelector('i');
+                const span = toggleBtn.querySelector('span');
+                
+                if (newTheme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                    span.textContent = 'Light Mode';
+                } else {
+                    icon.className = 'fas fa-moon';
+                    span.textContent = 'Dark Mode';
+                }
+            }
+            
+            calculateBMI() {
+                const height = parseFloat(this.heightInput.value);
+                const weight = parseFloat(this.weightInput.value);
+                const age = parseInt(this.ageInput.value);
+                const gender = this.genderInput.value;
+                
+                if (!height || !weight) {
+                    this.showMessage('Please enter both height and weight', 'error');
+                    return;
+                }
+                
+                if (height < 100 || height > 250) {
+                    this.showMessage('Height should be between 100-250 cm', 'error');
+                    return;
+                }
+                
+                if (weight < 20 || weight > 300) {
+                    this.showMessage('Weight should be between 20-300 kg', 'error');
+                    return;
+                }
+                
+                const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
+                const category = this.getBMICategory(bmi);
+                const risk = this.getHealthRisk(bmi);
+                
+                // Update result display
+                this.bmiValue.textContent = bmi;
+                this.bmiCategory.textContent = category;
+                this.healthRisk.textContent = risk;
+                
+                // Show results
+                this.bmiResult.style.display = 'block';
+                this.recommendations.style.display = 'block';
+                
+                // Generate recommendations
+                this.generateRecommendations(bmi, category, age, gender);
+                
+                // Save to history
+                this.saveBMICheck(height, weight, bmi, category);
+                
+                // Update user profile
+                this.updateUserProfile(height, weight, bmi);
+                
+                this.showMessage('BMI calculated successfully!', 'success');
+            }
+            
+            getBMICategory(bmi) {
+                if (bmi < 18.5) return 'Underweight';
+                if (bmi < 25) return 'Normal Weight';
+                if (bmi < 30) return 'Overweight';
+                return 'Obese';
+            }
+            
+            getHealthRisk(bmi) {
+                if (bmi < 18.5) return 'Low (Nutritional deficiency risk)';
+                if (bmi < 25) return 'Low (Healthy range)';
+                if (bmi < 30) return 'Moderate (Increased health risks)';
+                return 'High (Significant health risks)';
+            }
+            
+            generateRecommendations(bmi, category, age, gender) {
+                let recommendations = [];
+                
+                if (category === 'Underweight') {
+                    recommendations = [
+                        'Increase caloric intake with nutrient-rich foods',
+                        'Include protein-rich foods in your diet',
+                        'Consider strength training exercises',
+                        'Consult a nutritionist for personalized advice',
+                        'Monitor weight gain progress regularly'
+                    ];
+                } else if (category === 'Normal Weight') {
+                    recommendations = [
+                        'Maintain current healthy lifestyle',
+                        'Continue regular exercise routine',
+                        'Eat a balanced diet',
+                        'Monitor weight regularly',
+                        'Stay hydrated throughout the day'
+                    ];
+                } else if (category === 'Overweight') {
+                    recommendations = [
+                        'Gradually increase physical activity',
+                        'Reduce caloric intake moderately',
+                        'Focus on whole foods and vegetables',
+                        'Consider working with a fitness trainer',
+                        'Set realistic weight loss goals'
+                    ];
+                } else { // Obese
+                    recommendations = [
+                        'Consult a healthcare provider for guidance',
+                        'Start with low-impact exercises',
+                        'Work with a registered dietitian',
+                        'Set achievable weight loss targets',
+                        'Monitor progress with healthcare team'
+                    ];
+                }
+                
+                // Add age-specific recommendations
+                if (age > 50) {
+                    recommendations.push('Consider bone health and calcium intake');
+                    recommendations.push('Include flexibility exercises in routine');
+                }
+                
+                // Add gender-specific recommendations
+                if (gender === 'female') {
+                    recommendations.push('Consider iron-rich foods in diet');
+                }
+                
+                // Display recommendations
+                this.recommendationsContent.innerHTML = recommendations.map(rec => 
+                    `<div class="recommendation-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>${rec}</span>
+                    </div>`
+                ).join('');
+            }
+            
+            saveBMICheck(height, weight, bmi, category) {
+                const check = {
+                    date: new Date().toISOString(),
+                    height: height,
+                    weight: weight,
+                    bmi: bmi,
+                    category: category
+                };
+                
+                this.bmiHistory.unshift(check);
+                if (this.bmiHistory.length > 10) {
+                    this.bmiHistory = this.bmiHistory.slice(0, 10);
+                }
+                
+                localStorage.setItem('bmiHistory', JSON.stringify(this.bmiHistory));
+                this.updateBMIHistory();
+            }
+            
+            updateUserProfile(height, weight, bmi) {
+                this.userProfile.height = height;
+                this.userProfile.weight = weight;
+                this.userProfile.bmi = bmi;
+                this.userProfile.lastCheck = new Date().toISOString();
+                
+                localStorage.setItem('userProfile', JSON.stringify(this.userProfile));
+            }
+            
+            updateBMIHistory() {
+                this.bmiHistoryList.innerHTML = '';
+                
+                if (this.bmiHistory.length === 0) {
+                    this.bmiHistoryList.innerHTML = '<p class="no-history">No BMI checks recorded yet.</p>';
+                    return;
+                }
+                
+                this.bmiHistory.forEach(check => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.innerHTML = `
+                        <div class="history-date">${new Date(check.date).toLocaleDateString()}</div>
+                        <div class="history-details">
+                            <span class="history-bmi">BMI: ${check.bmi}</span>
+                            <span class="history-category ${check.category.toLowerCase().replace(' ', '-')}">${check.category}</span>
+                        </div>
+                        <div class="history-measurements">
+                            <span>H: ${check.height}cm</span>
+                            <span>W: ${check.weight}kg</span>
+                        </div>
+                    `;
+                    this.bmiHistoryList.appendChild(historyItem);
+                });
+            }
+            
+            loadUserData() {
+                const savedBMIHistory = localStorage.getItem('bmiHistory');
+                const savedProfile = localStorage.getItem('userProfile');
+                
+                if (savedBMIHistory) {
+                    this.bmiHistory = JSON.parse(savedBMIHistory);
+                }
+                
+                if (savedProfile) {
+                    this.userProfile = JSON.parse(savedProfile);
+                    
+                    // Pre-fill form with saved data
+                    if (this.userProfile.height) this.heightInput.value = this.userProfile.height;
+                    if (this.userProfile.weight) this.weightInput.value = this.userProfile.weight;
+                    if (this.userProfile.age) this.ageInput.value = this.userProfile.age;
+                    if (this.userProfile.gender) this.genderInput.value = this.userProfile.gender;
+                }
+                
+                // Load theme
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme) {
+                    document.body.setAttribute('data-theme', savedTheme);
+                    const toggleBtn = document.getElementById('darkModeToggle');
+                    const icon = toggleBtn.querySelector('i');
+                    const span = toggleBtn.querySelector('span');
+                    
+                    if (savedTheme === 'dark') {
+                        icon.className = 'fas fa-sun';
+                        span.textContent = 'Light Mode';
+                    }
+                }
+            }
+            
+            showMessage(message, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}`;
+                messageDiv.textContent = message;
+                
+                document.body.appendChild(messageDiv);
+                
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 3000);
+            }
+        }
+        
+        // Initialize BMI checker page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new BMICheckerPage();
+        });
+    </script>
+</body>
+</html> 

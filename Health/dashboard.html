@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Dashboard - Health Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Health Assistant</h1>
+            </div>
+            <p class="subtitle">Health Dashboard & Analytics</p>
+            <!-- Dark Mode Toggle -->
+            <div class="theme-toggle">
+                <button id="darkModeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="dashboard.html" class="nav-link active">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="bmi.html" class="nav-link">
+                <i class="fas fa-calculator"></i>
+                <span>BMI Checker</span>
+            </a>
+            <a href="symptoms.html" class="nav-link">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptoms</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="dashboard-container">
+            <!-- Health Stats Cards -->
+            <div class="stats-section">
+                <h2><i class="fas fa-chart-line"></i> Health Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Current BMI</span>
+                            <span class="stat-value" id="currentBMI">--</span>
+                            <span class="stat-status" id="bmiStatus">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Last Check</span>
+                            <span class="stat-value" id="lastCheck">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Health Score</span>
+                            <span class="stat-value" id="healthScore">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Checks</span>
+                            <span class="stat-value" id="totalChecks">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BMI History Chart -->
+            <div class="chart-section">
+                <h3><i class="fas fa-chart-area"></i> BMI History</h3>
+                <div class="chart-container">
+                    <canvas id="bmiChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-section">
+                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                <div class="activity-list" id="activityList">
+                    <!-- Activity items will be populated here -->
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <div class="export-section">
+                <h3><i class="fas fa-download"></i> Export Data</h3>
+                <div class="export-options">
+                    <button id="exportReport" class="export-btn">
+                        <i class="fas fa-file-medical"></i>
+                        Export Health Report
+                    </button>
+                    <button id="exportData" class="export-btn">
+                        <i class="fas fa-database"></i>
+                        Export Raw Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Dashboard page specific functionality
+        class DashboardPage {
+            constructor() {
+                this.currentBMISpan = document.getElementById('currentBMI');
+                this.bmiStatusSpan = document.getElementById('bmiStatus');
+                this.lastCheckSpan = document.getElementById('lastCheck');
+                this.healthScoreSpan = document.getElementById('healthScore');
+                this.totalChecksSpan = document.getElementById('totalChecks');
+                this.activityList = document.getElementById('activityList');
+                this.exportReportBtn = document.getElementById('exportReport');
+                this.exportDataBtn = document.getElementById('exportData');
+                
+                this.userProfile = {};
+                this.bmiHistory = [];
+                this.chatHistory = [];
+                
+                this.loadUserData();
+                this.initializeEventListeners();
+                this.updateDashboard();
+                this.createBMIChart();
+                this.updateActivityList();
+            }
+            
+            initializeEventListeners() {
+                this.exportReportBtn.addEventListener('click', () => this.exportHealthReport());
+                this.exportDataBtn.addEventListener('click', () => this.exportRawData());
+                
+                // Dark mode toggle
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                if (darkModeToggle) {
+                    darkModeToggle.addEventListener('click', () => this.toggleDarkMode());
+                }
+            }
+            
+            toggleDarkMode() {
+                const body = document.body;
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                const toggleBtn = document.getElementById('darkModeToggle');
+                const icon = toggleBtn.querySelector('i');
+                const span = toggleBtn.querySelector('span');
+                
+                if (newTheme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                    span.textContent = 'Light Mode';
+                } else {
+                    icon.className = 'fas fa-moon';
+                    span.textContent = 'Dark Mode';
+                }
+            }
+            
+            loadUserData() {
+                const savedProfile = localStorage.getItem('userProfile');
+                const savedBMIHistory = localStorage.getItem('bmiHistory');
+                const savedChatHistory = localStorage.getItem('chatHistory');
+                
+                if (savedProfile) {
+                    this.userProfile = JSON.parse(savedProfile);
+                }
+                
+                if (savedBMIHistory) {
+                    this.bmiHistory = JSON.parse(savedBMIHistory);
+                }
+                
+                if (savedChatHistory) {
+                    this.chatHistory = JSON.parse(savedChatHistory);
+                }
+                
+                // Load theme
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme) {
+                    document.body.setAttribute('data-theme', savedTheme);
+                    const toggleBtn = document.getElementById('darkModeToggle');
+                    const icon = toggleBtn.querySelector('i');
+                    const span = toggleBtn.querySelector('span');
+                    
+                    if (savedTheme === 'dark') {
+                        icon.className = 'fas fa-sun';
+                        span.textContent = 'Light Mode';
+                    }
+                }
+            }
+            
+            updateDashboard() {
+                // Update current BMI
+                if (this.userProfile.bmi) {
+                    this.currentBMISpan.textContent = this.userProfile.bmi;
+                    this.bmiStatusSpan.textContent = this.getBMIStatus(this.userProfile.bmi);
+                    this.bmiStatusSpan.className = `stat-status ${this.getBMIStatusClass(this.userProfile.bmi)}`;
+                }
+                
+                // Update last check
+                if (this.userProfile.lastCheck) {
+                    const lastCheckDate = new Date(this.userProfile.lastCheck);
+                    this.lastCheckSpan.textContent = lastCheckDate.toLocaleDateString();
+                }
+                
+                // Update health score
+                const healthScore = this.calculateHealthScore();
+                this.healthScoreSpan.textContent = healthScore;
+                
+                // Update total checks
+                this.totalChecksSpan.textContent = this.bmiHistory.length;
+            }
+            
+            getBMIStatus(bmi) {
+                if (bmi < 18.5) return 'Underweight';
+                if (bmi < 25) return 'Normal';
+                if (bmi < 30) return 'Overweight';
+                return 'Obese';
+            }
+            
+            getBMIStatusClass(bmi) {
+                if (bmi < 18.5) return 'underweight';
+                if (bmi < 25) return 'normal';
+                if (bmi < 30) return 'overweight';
+                return 'obese';
+            }
+            
+            calculateHealthScore() {
+                if (!this.userProfile.bmi) return '--';
+                
+                let score = 100;
+                const bmi = parseFloat(this.userProfile.bmi);
+                
+                // Deduct points based on BMI
+                if (bmi < 18.5) score -= 20;
+                else if (bmi >= 25) score -= (bmi - 25) * 2;
+                
+                // Bonus for recent activity
+                if (this.bmiHistory.length > 0) {
+                    const lastCheck = new Date(this.bmiHistory[this.bmiHistory.length - 1].date);
+                    const daysSince = (new Date() - lastCheck) / (1000 * 60 * 60 * 24);
+                    if (daysSince < 7) score += 10;
+                }
+                
+                return Math.max(0, Math.min(100, score));
+            }
+            
+            createBMIChart() {
+                const ctx = document.getElementById('bmiChart').getContext('2d');
+                
+                const labels = this.bmiHistory.map(entry => {
+                    const date = new Date(entry.date);
+                    return date.toLocaleDateString();
+                });
+                
+                const data = this.bmiHistory.map(entry => entry.bmi);
+                
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'BMI',
+                            data: data,
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                min: Math.max(0, Math.min(...data) - 2),
+                                max: Math.max(...data) + 2
+                            }
+                        }
+                    }
+                });
+            }
+            
+            updateActivityList() {
+                this.activityList.innerHTML = '';
+                
+                const activities = [];
+                
+                // Add BMI checks
+                this.bmiHistory.slice(-5).reverse().forEach(entry => {
+                    activities.push({
+                        type: 'bmi',
+                        date: new Date(entry.date),
+                        text: `BMI checked: ${entry.bmi}`
+                    });
+                });
+                
+                // Add chat messages
+                this.chatHistory.slice(-5).reverse().forEach(entry => {
+                    activities.push({
+                        type: 'chat',
+                        date: new Date(entry.timestamp),
+                        text: `Chat: ${entry.text.substring(0, 50)}...`
+                    });
+                });
+                
+                // Sort by date and take last 10
+                activities.sort((a, b) => b.date - a.date).slice(0, 10).forEach(activity => {
+                    const activityItem = document.createElement('div');
+                    activityItem.className = 'activity-item';
+                    activityItem.innerHTML = `
+                        <div class="activity-icon">
+                            <i class="fas fa-${activity.type === 'bmi' ? 'calculator' : 'comment'}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">${activity.text}</div>
+                            <div class="activity-date">${activity.date.toLocaleDateString()}</div>
+                        </div>
+                    `;
+                    this.activityList.appendChild(activityItem);
+                });
+            }
+            
+            exportHealthReport() {
+                const report = {
+                    userProfile: this.userProfile,
+                    bmiHistory: this.bmiHistory,
+                    healthScore: this.calculateHealthScore(),
+                    generatedAt: new Date().toISOString()
+                };
+                
+                const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'health-report.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                this.showMessage('Health report exported successfully!', 'success');
+            }
+            
+            exportRawData() {
+                const data = {
+                    userProfile: this.userProfile,
+                    bmiHistory: this.bmiHistory,
+                    chatHistory: this.chatHistory,
+                    exportedAt: new Date().toISOString()
+                };
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'health-data.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                this.showMessage('Raw data exported successfully!', 'success');
+            }
+            
+            showMessage(message, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}`;
+                messageDiv.textContent = message;
+                
+                document.body.appendChild(messageDiv);
+                
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 3000);
+            }
+        }
+        
+        // Initialize dashboard page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new DashboardPage();
+        });
+    </script>
+</body>
+</html> 

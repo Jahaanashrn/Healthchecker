@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Health Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Health Assistant</h1>
+            </div>
+            <p class="subtitle">User Profile Management</p>
+            <!-- Dark Mode Toggle -->
+            <div class="theme-toggle">
+                <button id="darkModeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="profile.html" class="nav-link active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="bmi.html" class="nav-link">
+                <i class="fas fa-calculator"></i>
+                <span>BMI Checker</span>
+            </a>
+            <a href="symptoms.html" class="nav-link">
+                <i class="fas fa-stethoscope"></i>
+                <span>Symptoms</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="profile-container">
+            <div class="profile-section">
+                <h2><i class="fas fa-user"></i> User Profile</h2>
+                <p class="section-description">Manage your personal health information and preferences</p>
+                
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label for="userName">Full Name:</label>
+                        <input type="text" id="userName" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userAge">Age:</label>
+                        <input type="number" id="userAge" placeholder="25" min="1" max="120">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userGender">Gender:</label>
+                        <select id="userGender">
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userHeight">Height (cm):</label>
+                        <input type="number" id="userHeight" placeholder="170" min="100" max="250">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userWeight">Weight (kg):</label>
+                        <input type="number" id="userWeight" placeholder="65" min="20" max="300">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medicalHistory">Medical History:</label>
+                        <textarea id="medicalHistory" placeholder="List any medical conditions, allergies, or previous surgeries"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medications">Current Medications:</label>
+                        <textarea id="medications" placeholder="List any current medications and dosages"></textarea>
+                    </div>
+                    
+                    <button id="saveProfile" class="save-btn">
+                        <i class="fas fa-save"></i>
+                        Save Profile
+                    </button>
+                </div>
+                
+                <div class="profile-summary" id="profileSummary" style="display: none;">
+                    <h3>Profile Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="label">Name:</span>
+                            <span class="value" id="summaryName">--</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Age:</span>
+                            <span class="value" id="summaryAge">--</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Gender:</span>
+                            <span class="value" id="summaryGender">--</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Height:</span>
+                            <span class="value" id="summaryHeight">--</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Weight:</span>
+                            <span class="value" id="summaryWeight">--</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">BMI:</span>
+                            <span class="value" id="summaryBMI">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Profile page specific functionality
+        class ProfilePage {
+            constructor() {
+                this.userNameInput = document.getElementById('userName');
+                this.userAgeInput = document.getElementById('userAge');
+                this.userGenderInput = document.getElementById('userGender');
+                this.userHeightInput = document.getElementById('userHeight');
+                this.userWeightInput = document.getElementById('userWeight');
+                this.medicalHistoryInput = document.getElementById('medicalHistory');
+                this.medicationsInput = document.getElementById('medications');
+                this.saveProfileBtn = document.getElementById('saveProfile');
+                
+                // Summary elements
+                this.profileSummary = document.getElementById('profileSummary');
+                this.summaryName = document.getElementById('summaryName');
+                this.summaryAge = document.getElementById('summaryAge');
+                this.summaryGender = document.getElementById('summaryGender');
+                this.summaryHeight = document.getElementById('summaryHeight');
+                this.summaryWeight = document.getElementById('summaryWeight');
+                this.summaryBMI = document.getElementById('summaryBMI');
+                
+                this.userProfile = {
+                    name: '',
+                    age: '',
+                    gender: '',
+                    height: '',
+                    weight: '',
+                    bmi: null,
+                    medicalHistory: '',
+                    medications: ''
+                };
+                
+                this.loadUserData();
+                this.initializeEventListeners();
+                this.updateProfileSummary();
+            }
+            
+            initializeEventListeners() {
+                this.saveProfileBtn.addEventListener('click', () => this.saveUserProfile());
+                
+                // Dark mode toggle
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                if (darkModeToggle) {
+                    darkModeToggle.addEventListener('click', () => this.toggleDarkMode());
+                }
+            }
+            
+            toggleDarkMode() {
+                const body = document.body;
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                const toggleBtn = document.getElementById('darkModeToggle');
+                const icon = toggleBtn.querySelector('i');
+                const span = toggleBtn.querySelector('span');
+                
+                if (newTheme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                    span.textContent = 'Light Mode';
+                } else {
+                    icon.className = 'fas fa-moon';
+                    span.textContent = 'Dark Mode';
+                }
+            }
+            
+            saveUserProfile() {
+                const height = parseFloat(this.userHeightInput.value);
+                const weight = parseFloat(this.userWeightInput.value);
+                let bmi = null;
+                
+                if (height && weight) {
+                    bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
+                }
+                
+                this.userProfile = {
+                    name: this.userNameInput.value,
+                    age: this.userAgeInput.value,
+                    gender: this.userGenderInput.value,
+                    height: this.userHeightInput.value,
+                    weight: this.userWeightInput.value,
+                    bmi: bmi,
+                    medicalHistory: this.medicalHistoryInput.value,
+                    medications: this.medicationsInput.value,
+                    lastCheck: new Date().toISOString()
+                };
+                
+                this.saveUserData();
+                this.updateProfileSummary();
+                
+                // Show success message
+                this.showMessage('Profile saved successfully!', 'success');
+            }
+            
+            loadUserData() {
+                const savedProfile = localStorage.getItem('userProfile');
+                if (savedProfile) {
+                    this.userProfile = { ...this.userProfile, ...JSON.parse(savedProfile) };
+                    
+                    // Populate form fields
+                    this.userNameInput.value = this.userProfile.name || '';
+                    this.userAgeInput.value = this.userProfile.age || '';
+                    this.userGenderInput.value = this.userProfile.gender || '';
+                    this.userHeightInput.value = this.userProfile.height || '';
+                    this.userWeightInput.value = this.userProfile.weight || '';
+                    this.medicalHistoryInput.value = this.userProfile.medicalHistory || '';
+                    this.medicationsInput.value = this.userProfile.medications || '';
+                }
+                
+                // Load theme
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme) {
+                    document.body.setAttribute('data-theme', savedTheme);
+                    const toggleBtn = document.getElementById('darkModeToggle');
+                    const icon = toggleBtn.querySelector('i');
+                    const span = toggleBtn.querySelector('span');
+                    
+                    if (savedTheme === 'dark') {
+                        icon.className = 'fas fa-sun';
+                        span.textContent = 'Light Mode';
+                    }
+                }
+            }
+            
+            saveUserData() {
+                localStorage.setItem('userProfile', JSON.stringify(this.userProfile));
+            }
+            
+            updateProfileSummary() {
+                if (this.userProfile.name) {
+                    this.profileSummary.style.display = 'block';
+                    this.summaryName.textContent = this.userProfile.name || '--';
+                    this.summaryAge.textContent = this.userProfile.age || '--';
+                    this.summaryGender.textContent = this.userProfile.gender || '--';
+                    this.summaryHeight.textContent = this.userProfile.height ? `${this.userProfile.height} cm` : '--';
+                    this.summaryWeight.textContent = this.userProfile.weight ? `${this.userProfile.weight} kg` : '--';
+                    this.summaryBMI.textContent = this.userProfile.bmi || '--';
+                }
+            }
+            
+            showMessage(message, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}`;
+                messageDiv.textContent = message;
+                
+                document.body.appendChild(messageDiv);
+                
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 3000);
+            }
+        }
+        
+        // Initialize profile page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new ProfilePage();
+        });
+    </script>
+</body>
+</html> 
